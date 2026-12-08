@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regresi &amp; Korelasi · Probstat UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="regresi">
+<article>
+<div class="eyebrow">Bab 11 · IF2120 / IF2220</div>
+<h1>Regresi Linier Sederhana &amp; Korelasi</h1>
+<p class="lead">Memodelkan hubungan linier Y = β₀ + β₁x + ε dengan metode Least Squares (LSE), mengukur kualitas model lewat R², melinierkan kurva dengan transformasi, dan menghitung korelasi r.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#model">Model linier &amp; Least Squares (LSE)</a></li>
+<li><a href="#sifat">5 sifat emas LSE (sering jadi jebakan UAS!)</a></li>
+<li><a href="#r2">Kualitas fit: SSE, SSR, SST &amp; R²</a></li>
+<li><a href="#trans">Transformasi model nonlinier</a></li>
+<li><a href="#kor">Koefisien korelasi (r) &amp; hubungannya dengan b₁</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Regresi linier sederhana menaksir garis terbaik <code>ŷ = b₀ + b₁x</code> dengan meminimumkan jumlah kuadrat residual <code>SSE = Σ(yᵢ − ŷᵢ)²</code>. Dua rumus wajib hafal: <code>b₁ = S_xy / S_xx</code> dan <code>b₀ = ȳ − b₁x̄</code>. Kualitas kecocokan diukur dengan <code>R² = 1 − SSE/SST ∈ [0, 1]</code>, sedangkan arah &amp; kekuatan hubungan linier diukur oleh korelasi <code>r ∈ [−1, 1]</code> yang selalu memenuhi <code>r² = R²</code> dan bertanda sama dengan <code>b₁</code>.</div>
+
+<h2 id="model">1. Model regresi &amp; Least Squares Estimator (LSE)</h2>
+<p>Model populasi: <code>Y = β₀ + β₁x + ε</code>, dengan x adalah peubah bebas (regressor, non-acak), Y peubah respons, dan ε galat acak berdistribusi <code>N(0, σ²)</code>. Garis taksirannya adalah <code>ŷ = b₀ + b₁x</code> dengan residual ke-i: <code>eᵢ = yᵢ − ŷᵢ</code>.</p>
+<div class="formula">S_xx = Σ(xᵢ − x̄)² = Σxᵢ² − n·x̄² = Σxᵢ² − (Σxᵢ)² / n
+S_xy = Σ(xᵢ − x̄)(yᵢ − ȳ) = Σxᵢyᵢ − n·x̄·ȳ = Σxᵢyᵢ − (Σxᵢ)(Σyᵢ) / n
+S_yy = Σ(yᵢ − ȳ)² = Σyᵢ² − n·ȳ²
+
+Slope     : b₁ = S_xy / S_xx
+Intercept : b₀ = ȳ − b₁ · x̄</div>
+
+<h2 id="sifat">2. Lima sifat emas LSE (Slide Bab 11)</h2>
+<ol>
+<li>Jumlah seluruh residual selalu nol: <code>Σeᵢ = 0</code>.</li>
+<li>Galat acak εᵢ diasumsikan berdistribusi Normal(0, σ²) dan saling bebas.</li>
+<li><code>SSE = Σeᵢ²</code> bernilai <b>minimum</b> dibanding garis lurus lainnya.</li>
+<li>Penaksir <code>b₀</code> dan <code>b₁</code> bersifat <b>tak bias</b> bagi β₀ dan β₁.</li>
+<li><b>Garis regresi PASTI melewati titik rata-rata <code>(x̄, ȳ)</code></b>: jika <code>x = x̄</code>, maka <code>ŷ = ȳ</code>. Namun garis regresi <b>TIDAK</b> harus melewati sembarang titik data tunggal <code>(xᵢ, yᵢ)</code>!</li>
+</ol>
+
+<h2 id="r2">3. Koefisien Determinasi R²</h2>
+<p>Variasi total respons Y dipecah menjadi variasi yang dijelaskan model (SSR) dan variasi sisa/galat (SSE):</p>
+<div class="formula">SST = Σ(yᵢ − ȳ)²   =   SSR + SSE
+SSE = Σ(yᵢ − ŷᵢ)²       SSR = Σ(ŷᵢ − ȳ)² = b₁ · S_xy
+R²  = 1 − (SSE / SST) = SSR / SST       (0 ≤ R² ≤ 1)</div>
+<ul>
+<li><b>R² = 1</b>: kecocokan sempurna (SSE = 0, semua titik persis di garis).</li>
+<li><b>R² = 0</b>: model linier tidak menjelaskan variasi Y sama sekali (SSE = SST, garis mendatar b₁ = 0).</li>
+</ul>
+
+<h2 id="trans">4. Transformasi untuk melinierkan hubungan nonlinier</h2>
+<p>Jika scatter plot data melengkung, kita dapat mentransformasi x dan/atau y sehingga model menjadi linier terhadap parameter (Walpole Tabel 11.6):</p>
+<table><tr><th>Fungsi nonlinier</th><th>Bentuk persamaan</th><th>Transformasi</th><th>Persamaan linier</th></tr>
+<tr><td><b>Eksponensial</b></td><td><code>y = α · e^(βx)</code></td><td><code>y* = ln(y)</code></td><td><code>ln y = ln α + βx</code></td></tr>
+<tr><td><b>Pangkat (Power)</b></td><td><code>y = α · x^β</code></td><td><code>y* = ln(y), x* = ln(x)</code></td><td><code>ln y = ln α + β ln x</code></td></tr>
+<tr><td><b>Resiprokal</b></td><td><code>y = α + β / x</code></td><td><code>x* = 1 / x</code></td><td><code>y = α + βx*</code></td></tr>
+<tr><td><b>Hiperbolik</b></td><td><code>y = x / (α + βx)</code></td><td><code>y* = 1/y, x* = 1/x</code></td><td><code>1/y = β + α(1/x)</code></td></tr></table>
+
+<h2 id="kor">5. Koefisien Korelasi (r)</h2>
+<p>Koefisien korelasi mengukur kekuatan dan arah hubungan <i>linier</i> antara X dan Y, selalu bernilai <code>−1 ≤ r ≤ 1</code>:</p>
+<div class="formula">r = S_xy / √(S_xx · S_yy)   =   b₁ · (s_x / s_y)
+r² = R²   (khusus regresi linier sederhana!)</div>
+<ul>
+<li><code>r &gt; 0</code> ⇔ <code>b₁ &gt; 0</code> (hubungan positif); <code>r &lt; 0</code> ⇔ <code>b₁ &lt; 0</code> (hubungan negatif); <code>r = 0</code> ⇔ <code>b₁ = 0</code> (tidak ada hubungan linier).</li>
+<li><b>Jebakan relasi r = b₁·(s_x/s_y)</b>: bila soal memberi nilai b₁ dan s_y/s_x yang menghasilkan <code>|r| &gt; 1</code>, maka kombinasi data tersebut mustahil secara matematis!</li>
+</ul>
+
+<div class="tool" data-tool="regresi"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>
+<ul><li><b>Sifat titik (x̄, ȳ) vs titik data tunggal</b>: UAS 2020/2021 memberi titik <i>yang dilalui garis</i> (2, 7) → b₁ bisa dicari; UAS 2021/2022 memberi <i>salah satu data harian</i> (4,3; 33) → <b>tidak bisa</b> dipakai mencari c karena data tunggal punya residual!</li>
+<li><b>Sensitivitas pembulatan S_xx &amp; S_xy</b>: saat mengerjakan dari ringkasan (Σx², Σxy, x̄, ȳ), bulatkan seminimal mungkin selama perhitungan antara.</li>
+<li><b>Cek batas wajib</b>: <code>0 ≤ R² ≤ 1</code>, <code>−1 ≤ r ≤ 1</code>, <code>SSE ≤ SST</code>, dan tanda <code>r</code> harus sama dengan tanda <code>b₁</code>.</li></ul></div>
+
+<h2 id="soal">6. Latihan + pembahasan (Bundel Soal UAS)</h2>
+
+<details><summary>Soal 1 · Regresi nilai IF2220 vs IF3270 dari ringkasan (UAS 2021/2022)</summary>
+<p>Dari n = 12 mahasiswa diamati nilai UAS IF2220 (x) dan IF3270 (y): x̄ ≈ 34,9 (Σx = 419), ȳ ≈ 55,9 (Σy = 671), Σx² = 15.917, Σxy = 23.537. Tentukan garis regresi dan arah hubungannya.</p>
+<p><b>Pembahasan:</b> Memakai jumlah eksak (Σx = 419, Σy = 671): <code>S_xx = 15917 − 419²/12 = 1286,92</code>; <code>S_xy = 23537 − 419×671/12 = 107,92</code>. Maka <code>b₁ = 107,92 / 1286,92 = 0,0839 ≈ 0,08</code> dan <code>b₀ = 55,917 − 0,0839×34,917 = 52,98</code> → <b>ŷ = 52,98 + 0,08x</b>. (Catatan: jika memakai angka terbulat 34,9 dan 55,9 langsung, diperoleh b₁ = 0,097 dan b₀ = 52,52 — tetap dekat dan bertanda sama). Karena b₁ &gt; 0, hubungan <b>positif</b>: makin tinggi nilai IF2220, prediksi nilai IF3270 makin tinggi.</p></details>
+
+<details><summary>Soal 2 · Rata-rata y dari 4 nilai x &amp; garis regresi (UAS 2020/2021)</summary>
+<p>Garis regresi dari 4 data adalah ŷ = 3x + 4. Diketahui nilai x adalah 32, 24, 29, 27. Tentukan rata-rata y (ȳ).</p>
+<p><b>Pembahasan:</b> <code>x̄ = (32 + 24 + 29 + 27)/4 = 112/4 = 28</code>. Karena garis LSE wajib melewati <code>(x̄, ȳ)</code>, maka <code>ȳ = 3(28) + 4 = 88</code>.</p></details>
+
+<details><summary>Soal 3 · Garis ŷ = 3 + b₁x melalui titik (2, 7) (UAS 2020/2021)</summary>
+<p>Garis regresi ŷ = 3 + b₁x melalui (2, 7). Nyatakan ȳ dalam x̄.</p>
+<p><b>Pembahasan:</b> Karena garis melalui (2, 7): <code>7 = 3 + 2b₁ → b₁ = 2</code>, sehingga <code>ŷ = 3 + 2x</code>. Karena (x̄, ȳ) terletak pada garis regresi, <b>ȳ = 2x̄ + 3</b>.</p></details>
+
+<details><summary>Soal 4 · Jebakan data harian tunggal (UAS 2021/2022)</summary>
+<p>Garis regresi suhu (y) terhadap curah hujan (x) adalah ŷ = 5x + c. Diketahui salah satu <i>data harian</i> adalah (4,3 ; 33). Tentukan ȳ dalam x̄.</p>
+<p><b>Pembahasan:</b> Titik (4,3 ; 33) adalah <b>satu observasi data</b>, bukan titik yang pasti terletak pada garis regresi (selalu ada residual <code>eᵢ = yᵢ − ŷᵢ</code>). Oleh karena itu konstanta c tidak dapat ditentukan dari satu observasi saja → <b>tidak dapat disimpulkan dari informasi yang ada</b>.</p></details>
+
+<details><summary>Soal 5 · Jebakan batas korelasi r pada ŷ = 5,2 + 3x (UAS 2020/2021)</summary>
+<p>Diketahui ŷ = 5,2 + 3x dan rasio simpangan baku s_y / s_x = 1. Berapa koefisien korelasi r?</p>
+<p><b>Pembahasan:</b> Gunakan <code>r = b₁ · (s_x / s_y) = 3 × (1/1) = 3</code>. Padahal koefisien korelasi mutlak memenuhi <code>−1 ≤ r ≤ 1</code>! Maka soal ini mustahil punya korelasi 3, +1, maupun −1 → <b>Jawaban tidak ada</b>.</p></details>
+
+<details><summary>Soal 6 · Interpretasi garis negatif &amp; SSE/SST (UAS 2021/2022)</summary>
+<p>Diberikan garis regresi vitamin yang hilang ŷ = 42,17 − 6,95x. Mengapa pilihan “SSE = 73,63 dan SST = 6,65” serta “korelasi positif” keduanya salah?</p>
+<p><b>Pembahasan:</b> (1) Karena <code>SST = SSR + SSE</code> dan keduanya ≥ 0, tidak mungkin <code>SSE &gt; SST</code>; (2) Karena slope <code>b₁ = −6,95 &lt; 0</code>, koefisien korelasi r pasti <b>negatif</b>, bukan positif.</p></details>
+
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

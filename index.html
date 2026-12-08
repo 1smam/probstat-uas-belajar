@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probstat UAS Belajar</title>
+<meta name="description" content="Ringkasan interaktif materi UAS IF2120/IF2220 Probabilitas dan Statistika: distribusi sampel, estimasi parameter, uji hipotesis, chi-kuadrat, dan regresi linier.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-root="" data-page="home">
+<article>
+<div class="eyebrow">Probabilitas dan Statistika · IF2120 / IF2220 · Persiapan UAS</div>
+<h1>Belajar UAS Probstat, di mana saja</h1>
+<p class="lead">Ringkasan Bab 8–11 dalam bahasa Indonesia, 7 kalkulator statistika presisi tinggi (Z, t, χ², F, CI, Error Tipe I/II, Regresi + grafik), dan 54 soal kuis berbasis Bundel Soal UAS 2008–2024.</p>
+
+<div class="cards" id="cards"></div>
+
+<h2>Cara memakai</h2>
+<ol><li>Baca tiap bab, perhatikan kotak <b>“Inti satu menit”</b> dan <b>“Sering keluar UAS”</b>.</li>
+<li>Coba kalkulator di dalam bab, lalu kerjakan <b>Latihan + pembahasan</b> (diambil dari Bundel Soal UAS). Tutup pembahasan, hitung manual di kertas, baru cocokkan.</li>
+<li>Uji di <a href="latihan.html">Latihan &amp; Kuis</a>; soal yang pernah salah otomatis dikumpulkan agar bisa diulang terpisah.</li>
+<li>Tandai bab selesai (tersimpan otomatis di browser Anda). Tekan <kbd>Ctrl</kbd>+<kbd>P</kbd> untuk mencetak ringkasan rapi.</li></ol>
+
+<h2>Strategi H-minus UAS</h2>
+<div class="box exam"><span class="t">Prioritas</span>
+<ol><li><b>Hafalkan pemilihan distribusi</b>: σ diketahui → Z; σ tak diketahui (n kecil) → t(n−1); 1 variansi → χ²(n−1); rasio 2 variansi → F(n₁−1, n₂−1); kategori/frekuensi → χ² ekor kanan. Lihat tabel cepat di <a href="latihan.html">Latihan</a>.</li>
+<li><b>Latih hitungan inti yang pasti keluar</b>: peluang X̄ &amp; X̄₁−X̄₂, CI rataan/proporsi/rasio variansi, ukuran sampel minimal n, Error Tipe I (α) &amp; Tipe II (β), P-value uji hipotesis, tabel kontingensi χ², serta persamaan garis regresi LSE ŷ = b₀ + b₁x.</li>
+<li><b>Waspadai jebakan klasik UAS</b>: tertukar σ vs σ², lupa kuadratkan s di uji χ²/F, lupa kali 2 pada P-value 2 arah, lupa baris komplemen di uji multi-proporsi, dan mengira titik data tunggal terletak pada garis regresi.</li></ol></div>
+<p>Di soal uraian UAS selalu <b>tuliskan 6 langkah standar</b>: (1) H₀ &amp; H₁, (2) α dan arah uji, (3) statistik uji &amp; distribusi (dengan df), (4) daerah kritis, (5) hasil hitung &amp; P-value, (6) keputusan yang menjawab konteks soal.</p>
+
+<h2>Unduh slide (PPT)</h2>
+<p>Satu deck 16:9 per bab (9–11 slide): inti materi, tabel perbandingan, rumus, dan contoh soal UAS terverifikasi.</p>
+<ul>
+<li><a href="ppt/01-distribusi-sampel.pptx" download>1. Distribusi Sampel (Bab 8)</a></li>
+<li><a href="ppt/02-estimasi-parameter.pptx" download>2. Estimasi Parameter &amp; Selang Kepercayaan (Bab 9)</a></li>
+<li><a href="ppt/03-uji-hipotesis-rataan.pptx" download>3. Uji Hipotesis: Konsep, Error Tipe I/II &amp; Rataan (Bab 10 Bag. 1)</a></li>
+<li><a href="ppt/04-uji-proporsi-variansi.pptx" download>4. Uji Hipotesis Proporsi &amp; Variansi (Bab 10 Bag. 2)</a></li>
+<li><a href="ppt/05-uji-chi-kuadrat.pptx" download>5. Uji Chi-Kuadrat: GOF, Independensi &amp; Homogenitas (Bab 10 Bag. 3)</a></li>
+<li><a href="ppt/06-regresi-korelasi.pptx" download>6. Regresi Linier Sederhana &amp; Korelasi (Bab 11)</a></li>
+</ul>
+
+<h2>Tentang konten</h2>
+<p>Ringkasan ditulis ulang dari slide kuliah IF2120/IF2220 Probabilitas dan Statistika STEI ITB (referensi Walpole, <i>Probability &amp; Statistics for Engineers &amp; Scientists</i>) serta pola soal pada Bundel Soal UAS 2008–2024. Seluruh perhitungan numerik diverifikasi dengan pustaka statistika murni di <code>assets/algos.js</code>. Tetap cocokkan dengan catatan dosen untuk konvensi tabel/pembulatan yang digunakan di kelas Anda.</p>
+</article>
+<script src="assets/algos.js"></script><script src="assets/app.js"></script>
+<script>
+(function(){var c=document.getElementById('cards'),d=PROBStore.get('done',{});
+PROBNav.forEach(function(n,i){var a=document.createElement('a');a.className='card';a.href=n.file;
+a.innerHTML=(d[n.id]?'<span class="tag">✔ selesai</span>':'')+'<b>'+(i+1)+'. '+n.title+'</b><small>'+n.sub+'</small>';c.appendChild(a);});})();
+</script>
+</body></html>

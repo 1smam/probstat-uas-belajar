@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan &amp; Kuis · Probstat UAS Belajar</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-root="" data-page="latihan">
+<article>
+<div class="eyebrow">Latihan</div>
+<h1>Latihan, Cheat Sheet &amp; Kuis UAS</h1>
+<p class="lead">Peta pola soal Bundel UAS 2008–2024, panduan cepat memilih uji statistik, cheat sheet rumus &amp; nilai kritis, serta 54 soal kuis interaktif.</p>
+
+<h2>1. Peta soal UAS Probstat (Bundel Soal 2008–2024)</h2>
+<table><tr><th>Tahun</th><th>Topik utama yang muncul</th><th>Belajar di</th></tr>
+<tr><td>UAS 2008/2009</td><td>Normal baku, selisih 2 rataan tabung TV A vs B, tolerance limit 25 botol aspirin, uji t 10 kaleng pelumas</td><td><a href="materi/01-distribusi-sampel.html">Bab 1</a> · <a href="materi/02-estimasi-parameter.html">Bab 2</a> · <a href="materi/03-uji-hipotesis-rataan.html">Bab 3</a></td></tr>
+<tr><td>UAS 2009/2010</td><td>Normal diameter CD, uji t ahli kimia (n=25), tolerance limit 15 data cat, uji Z dua arah harddisk (α=12% + P-value)</td><td><a href="materi/01-distribusi-sampel.html">Bab 1</a> · <a href="materi/02-estimasi-parameter.html">Bab 2</a> · <a href="materi/03-uji-hipotesis-rataan.html">Bab 3</a></td></tr>
+<tr><td>UAS 2011/2012</td><td>Poisson/aproksimasi normal, CI 90% selisih 2 rataan Server A vs B (t-pooled), Error Tipe I, uji 2 proporsi IT vs Finance</td><td><a href="materi/02-estimasi-parameter.html">Bab 2</a> · <a href="materi/03-uji-hipotesis-rataan.html">Bab 3</a> · <a href="materi/04-uji-proporsi-variansi.html">Bab 4</a></td></tr>
+<tr><td>UAS 2012/2013</td><td>Peluang S² USB (χ²), CI 95% diameter DVD, CI 99% Kota A vs B, Error Tipe I/II &amp; P-value beasiswa (n=25 → n=40)</td><td><a href="materi/01-distribusi-sampel.html">Bab 1</a> · <a href="materi/02-estimasi-parameter.html">Bab 2</a> · <a href="materi/03-uji-hipotesis-rataan.html">Bab 3</a></td></tr>
+<tr><td>UAS 2014/2015</td><td>Aproksimasi normal asrama, eksponensial, CI 98% rasio variansi Printer A vs B, uji t 1 arah waktu UAS (n=20)</td><td><a href="materi/02-estimasi-parameter.html">Bab 2</a> · <a href="materi/03-uji-hipotesis-rataan.html">Bab 3</a></td></tr>
+<tr><td>UAS 2020/2021</td><td>Selisih 2 rataan RS, t ekspedisi, F lajang/menikah, χ² sekolah luring &amp; AI ITB/UI/UGM, 2 rataan kurikulum, ukuran sampel n, benang kail α, variansi essay, GOF nilai A–E, CI coding 12 mhs, CI e-Gov, 1 proporsi offline ITB, regresi &amp; korelasi</td><td>Semua 6 bab</td></tr>
+<tr><td>UAS 2021/2022</td><td>Total 49 botol susu, selisih 2 fakultas, t email, F lajang/menikah, CI 7 botol, PI 40 pelamar, CI selisih proporsi USB, n minimal provider X, CI σ₁/σ₂ Cikapundung, α &amp; β restoran (n=25), 2 proporsi tol, χ² essay, F pekerja, GOF eksponensial, regresi IF2220–IF3270</td><td>Semua 6 bab</td></tr></table>
+
+<h2>2. Panduan cepat: pilih distribusi &amp; uji statistik yang tepat</h2>
+<table><tr><th>Yang ditanya / diuji</th><th>Kondisi kunci</th><th>Distribusi &amp; df</th><th>Statistik utama</th></tr>
+<tr><td><b>1 Rataan μ</b></td><td>σ diketahui (atau n ≥ 30)</td><td>Normal baku Z</td><td><code>(x̄ − μ₀) / (σ/√n)</code></td></tr>
+<tr><td><b>1 Rataan μ</b></td><td>σ tak diketahui, normal</td><td>Student-t, <code>df = n − 1</code></td><td><code>(x̄ − μ₀) / (s/√n)</code></td></tr>
+<tr><td><b>2 Rataan (μ₁ − μ₂)</b></td><td>σ₁, σ₂ diketahui</td><td>Normal baku Z</td><td><code>[(x̄₁−x̄₂) − d₀] / √(σ₁²/n₁ + σ₂²/n₂)</code></td></tr>
+<tr><td><b>2 Rataan (μ₁ − μ₂)</b></td><td>σ₁ = σ₂ tak diketahui</td><td>t-pooled, <code>df = n₁ + n₂ − 2</code></td><td><code>[(x̄₁−x̄₂) − d₀] / (s_p√(1/n₁+1/n₂))</code></td></tr>
+<tr><td><b>1 Proporsi p</b></td><td>n besar vs n kecil</td><td>Z (besar) / Binomial eksak (kecil)</td><td><code>(p̂ − p₀) / √(p₀q₀/n)</code></td></tr>
+<tr><td><b>2 Proporsi (p₁ − p₂)</b></td><td>n₁, n₂ besar</td><td>Normal baku Z (pooled p̂)</td><td><code>(p̂₁ − p̂₂) / √(p̂q̂(1/n₁ + 1/n₂))</code></td></tr>
+<tr><td><b>1 Variansi σ²</b></td><td>Populasi normal</td><td>Chi-Kuadrat, <code>df = n − 1</code></td><td><code>(n − 1)s² / σ₀²</code></td></tr>
+<tr><td><b>2 Variansi (σ₁²/σ₂²)</b></td><td>2 populasi normal bebas</td><td>Distribusi F, <code>(n₁−1, n₂−1)</code></td><td><code>s₁² / s₂²</code></td></tr>
+<tr><td><b>Kecocokan distribusi (GOF)</b></td><td>Frekuensi k kelas (Eᵢ ≥ 5)</td><td>χ² ekor kanan, <code>df = k − 1 − m</code></td><td><code>Σ (Oᵢ − Eᵢ)² / Eᵢ</code></td></tr>
+<tr><td><b>Independensi / Homogenitas / k Proporsi</b></td><td>Tabel kontingensi r × c</td><td>χ² ekor kanan, <code>df = (r−1)(c−1)</code></td><td><code>Σ (Oᵢⱼ − Eᵢⱼ)² / Eᵢⱼ</code></td></tr>
+<tr><td><b>Hubungan linier X → Y</b></td><td>Pasangan data (xᵢ, yᵢ)</td><td>Least Squares (LSE)</td><td><code>b₁ = S_xy/S_xx; b₀ = ȳ − b₁x̄</code></td></tr></table>
+
+<h2>3. Cheat sheet rumus &amp; nilai kritis penting</h2>
+<table><tr><th>Topik</th><th>Rumus ringkas</th></tr>
+<tr><td>CI vs PI rataan</td><td>CI: <code>x̄ ± c·(s/√n)</code> · PI: <code>x̄ ± c·s·√(1 + 1/n)</code> · Tolerance: <code>x̄ ± k·s</code></td></tr>
+<tr><td>Ukuran sampel minimal</td><td>Rataan: <code>n = ⌈(z·σ/e)²⌉</code> · Proporsi: <code>n = ⌈z²·p̂(1−p̂)/e²⌉</code> (p̂=0,5 jika tak tahu)</td></tr>
+<tr><td>CI Variansi &amp; Rasio</td><td><code>[(n−1)s²/χ²_(α/2) ; (n−1)s²/χ²_(1−α/2)]</code> · Rasio: <code>[(s₁²/s₂²)/f_(α/2)(v₁,v₂) ; (s₁²/s₂²)·f_(α/2)(v₂,v₁)]</code></td></tr>
+<tr><td>Identitas ekor kiri F</td><td><code>f_(1−α)(v₁, v₂) = 1 / f_α(v₂, v₁)</code></td></tr>
+<tr><td>Error Tipe I/II &amp; Power</td><td><code>α = P(Tolak H₀ | H₀ benar)</code> · <code>β = P(Gagal tolak H₀ | H₁ benar)</code> · <code>Power = 1 − β</code></td></tr>
+<tr><td>Regresi &amp; Korelasi</td><td><code>R² = 1 − SSE/SST = SSR/SST</code> · <code>r = S_xy/√(S_xx·S_yy) = b₁·(s_x/s_y)</code> · <code>r² = R²</code></td></tr></table>
+
+<table><tr><th>Nilai kritis Z (wajib hafal)</th><th>α = 0,10 (CI 90%)</th><th>α = 0,05 (CI 95%)</th><th>α = 0,02 (CI 98%)</th><th>α = 0,01 (CI 99%)</th></tr>
+<tr><td><b>1 arah (z_α)</b></td><td>1,282</td><td>1,645</td><td>2,054</td><td>2,326</td></tr>
+<tr><td><b>2 arah (z_(α/2))</b></td><td>1,645</td><td>1,960</td><td>2,326</td><td>2,576</td></tr></table>
+
+<table><tr><th>Nilai kritis χ²_α (ekor kanan)</th><th>df = 1</th><th>df = 2</th><th>df = 3</th><th>df = 4</th><th>df = 5</th><th>df = 9</th></tr>
+<tr><td><b>α = 0,05</b></td><td>3,841</td><td>5,991</td><td>7,815</td><td>9,488</td><td>11,070</td><td>16,919</td></tr>
+<tr><td><b>α = 0,025</b></td><td>5,024</td><td>7,378</td><td>9,348</td><td>11,143</td><td>12,833</td><td>19,023</td></tr>
+<tr><td><b>α = 0,01</b></td><td>6,635</td><td>9,210</td><td>11,345</td><td>13,277</td><td>15,086</td><td>21,666</td></tr></table>
+
+<h2>4. Kuis interaktif (54 soal)</h2>
+<div id="quiz"></div>
+</article>
+<script src="assets/algos.js"></script><script src="assets/app.js"></script><script src="assets/quiz-data.js"></script><script src="assets/quiz.js"></script>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji Proporsi &amp; Variansi · Probstat UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="hippv">
+<article>
+<div class="eyebrow">Bab 10 Bagian 2 · IF2120 / IF2220</div>
+<h1>Uji Hipotesis Proporsi &amp; Variansi</h1>
+<p class="lead">Menguji proporsi sukses (1 populasi: Binomial eksak &amp; Z; 2 populasi: Z-pooled) serta menguji konsistensi/variansi (1 populasi: χ²; 2 populasi: uji F).</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#prop1">Uji 1 proporsi (Binomial eksak vs Z)</a></li>
+<li><a href="#prop2">Uji 2 proporsi (Z-pooled)</a></li>
+<li><a href="#var1">Uji 1 variansi (Chi-Kuadrat)</a></li>
+<li><a href="#var2">Uji 2 variansi (Distribusi F)</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+<b>Proporsi</b>: untuk sampel kecil pakai Binomial eksak; untuk sampel besar pakai Normal baku Z dengan <b>p₀</b> di penyebut (1 proporsi) atau <b>p̂_pool</b> di penyebut (2 proporsi). <b>Variansi</b> (populasi normal): 1 variansi memakai <b>χ² = (n−1)s²/σ₀²</b> dengan df = n−1; 2 variansi memakai <b>F = s₁²/s₂²</b> dengan df₁ = n₁−1, df₂ = n₂−1. Jangan tertukar antara <i>simpangan baku s</i> dan <i>variansi s²</i>!</div>
+
+<h2 id="prop1">1. Uji 1 proporsi (H₀: p = p₀)</h2>
+<ul>
+<li><b>Sampel kecil</b> (mis. np₀ &lt; 5 atau n(1−p₀) &lt; 5, seperti Example 10.9 n = 15): gunakan statistik Binomial eksak <code>X ~ Bin(n, p₀)</code> lalu hitung P-value langsung:
+  <ul><li><code>H₁: p &lt; p₀</code> → <code>P-value = P(X ≤ x | p₀)</code></li>
+  <li><code>H₁: p &gt; p₀</code> → <code>P-value = P(X ≥ x | p₀)</code></li>
+  <li><code>H₁: p ≠ p₀</code> → <code>2·P(X ≤ x)</code> jika x &lt; np₀, atau <code>2·P(X ≥ x)</code> jika x &gt; np₀.</li></ul>
+</li>
+<li><b>Sampel besar</b> (aproksimasi Normal): gunakan <b>p₀</b> (bukan p̂!) pada standard error di bawah H₀:</li>
+</ul>
+<div class="formula">p̂ = x / n         q₀ = 1 − p₀
+z = (p̂ − p₀) / √( p₀ · q₀ / n )</div>
+<p><b>Contoh (Slide Bab 10 Ex 10.10):</b> Obat lama efektif p₀ = 0,60. Pada n = 100 pasien, obat baru menyembuhkan x = 70 (p̂ = 0,70). Uji H₁: p &gt; 0,60 (α = 0,05):<br>
+<code>z = (0,70 − 0,60) / √(0,6×0,4/100) = 0,10 / 0,04899 = 2,041</code> &gt; <code>z₀,₀₅ = 1,645</code> (P-value = 0,0206 &lt; 0,05) → <b>Tolak H₀</b> (obat baru lebih baik).</p>
+
+<h2 id="prop2">2. Uji 2 proporsi (H₀: p₁ = p₂)</h2>
+<p>Di bawah H₀ bahwa p₁ = p₂ = p, kedua sampel digabung untuk menaksir p bersama (<code>p̂_pool</code>):</p>
+<div class="formula">p̂₁ = x₁/n₁,   p̂₂ = x₂/n₂,   p̂ = (x₁ + x₂) / (n₁ + n₂),   q̂ = 1 − p̂
+z = (p̂₁ − p̂₂) / √( p̂ · q̂ · (1/n₁ + 1/n₂) )</div>
+<p><b>Contoh (Slide Bab 10 Ex 10.11):</b> Warga kota setuju 120/200 (0,60), warga kabupaten 240/500 (0,48). <code>p̂ = 360/700 = 0,5143</code>, <code>SE = √(0,5143×0,4857×(1/200+1/500)) = 0,0418</code> → <code>z = 0,12/0,0418 = 2,87</code> (dengan pembulatan slide 0,51 → z = 2,90), P-value = 0,0020 &lt; 0,05 → <b>Tolak H₀</b>.</p>
+
+<h2 id="var1">3. Uji 1 variansi (H₀: σ² = σ₀²)</h2>
+<p>Dengan asumsi populasi <b>Normal</b>, uji variansi memakai distribusi Chi-Kuadrat berderajat kebebasan <code>v = n − 1</code>:</p>
+<div class="formula">χ² = (n − 1) · s² / σ₀²     (df = n − 1)</div>
+<table><tr><th>Hipotesis alternatif H₁</th><th>Daerah kritis (notasi Walpole)</th><th>P-value</th></tr>
+<tr><td><code>σ² &lt; σ₀²</code> (ekor kiri)</td><td><code>χ² &lt; χ²_(1−α)</code></td><td><code>P(χ²_v &lt; χ²_hitung)</code></td></tr>
+<tr><td><code>σ² &gt; σ₀²</code> (ekor kanan)</td><td><code>χ² &gt; χ²_α</code></td><td><code>P(χ²_v &gt; χ²_hitung)</code></td></tr>
+<tr><td><code>σ² ≠ σ₀²</code> (dua arah)</td><td><code>χ² &lt; χ²_(1−α/2)</code> atau <code>χ² &gt; χ²_(α/2)</code></td><td><code>2 · min(kiri, kanan)</code></td></tr></table>
+
+<h2 id="var2">4. Uji 2 variansi (H₀: σ₁² = σ₂²)</h2>
+<p>Untuk dua sampel independen dari populasi <b>Normal</b> (sering dipakai untuk memvalidasi asumsi σ₁² = σ₂² sebelum uji t-pooled!):</p>
+<div class="formula">f = s₁² / s₂²     dengan df₁ = n₁ − 1,  df₂ = n₂ − 1
+
+Daerah kritis (α):
+• σ₁² &gt; σ₂² : f &gt; f_α(v₁, v₂)
+• σ₁² &lt; σ₂² : f &lt; f_(1−α)(v₁, v₂) = 1 / f_α(v₂, v₁)
+• σ₁² ≠ σ₂² : f &lt; 1 / f_(α/2)(v₂, v₁)  atau  f &gt; f_(α/2)(v₁, v₂)</div>
+
+<div class="tool" data-tool="hyptest"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>
+<ul><li><b>Lupa mengkuadratkan s dan σ₀</b> pada uji variansi χ² dan uji F! Soal hampir selalu memberi <i>simpangan baku</i> (mis. σ = 6, s = 4,51), bukan variansi.</li>
+<li><b>Salah baca arah P-value</b> pada uji 1 proporsi: di UAS 2020/2021 ITB offline (H₁: p &gt; 0,25), pengecoh pilihan A/B memakai <code>P(Z &lt; 1,34) = 0,91</code> padahal ekor kanan adalah <code>1 − 0,91 = 0,09</code>!</li>
+<li><b>Beda SE di CI vs Uji Hipotesis proporsi</b>: CI memakai <code>p̂(1−p̂)</code>, sedangkan Uji Hipotesis 1 proporsi memakai <code>p₀(1−p₀)</code> dan 2 proporsi memakai <code>p̂_pool</code>.</li></ul></div>
+
+<h2 id="soal">5. Latihan + pembahasan (Bundel Soal UAS)</h2>
+
+<details><summary>Soal 1 · Survei kuliah offline ITB (UAS 2020/2021)</summary>
+<p>ITB memperkirakan paling banyak 25% mahasiswa ingin kuliah offline. Dari n = 90 sampel, 28 memilih offline. Uji pada α = 0,05.</p>
+<p><b>Pembahasan:</b> H₀: p = 0,25 vs H₁: p &gt; 0,25 (ekor kanan). <code>p̂ = 28/90 = 0,3111</code>. <code>SE = √(0,25×0,75/90) = 0,04564</code>. <code>z = (0,3111 − 0,25)/0,04564 = 1,339</code>. P-value = <code>P(Z &gt; 1,339) = 0,0903</code> (<b>≈ 0,091</b>) &gt; 0,05 → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 2 · Survei persetujuan jalan tol 2 lokasi (UAS 2021/2022)</summary>
+<p>Lokasi 1: 63 dari 100 warga setuju. Lokasi 2: 59 dari 125 warga setuju. Hitung P-value uji satu arah bahwa lokasi 1 lebih banyak yang setuju.</p>
+<p><b>Pembahasan:</b> <code>p̂₁ = 0,63</code>, <code>p̂₂ = 0,472</code>, <code>p̂_pool = (63+59)/(100+125) = 122/225 = 0,5422</code>. <code>SE = √(0,5422×0,4578×(1/100+1/125)) = 0,06684</code>. <code>z = (0,63 − 0,472)/0,06684 = 2,364</code> → P-value = <code>P(Z &gt; 2,364) = 0,00905</code> (<b>≈ 0,0091</b>) &lt; 0,05 → <b>Tolak H₀</b>.</p></details>
+
+<details><summary>Soal 3 · Survei server divisi IT vs Finance (UAS 2011/2012)</summary>
+<p>IT setuju 30/50, Finance setuju 60/125. Uji H₁: p_IT &gt; p_Fin pada α = 0,05 dengan P-value.</p>
+<p><b>Pembahasan:</b> <code>p̂₁ = 0,60</code>, <code>p̂₂ = 0,48</code>, <code>p̂_pool = 90/175 = 0,5143</code>. <code>SE = √(0,5143×0,4857×(1/50+1/125)) = 0,08363</code>. <code>z = 0,12/0,08363 = 1,435</code> → P-value = <code>P(Z &gt; 1,435) = 0,0757 &gt; 0,05</code> → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 4 · Uji 1 variansi waktu soal essay (UAS 2020/2021 &amp; 2021/2022)</summary>
+<p>Waktu mengerjakan soal essay normal dengan σ₀ = 6 menit. Diuji H₀: σ = 6 vs H₁: σ &lt; 6 dari n = 20 sampel dengan s = 4,51. Hitung P-value.</p>
+<p><b>Pembahasan:</b> <code>df = 20 − 1 = 19</code>. <code>χ² = 19 × (4,51)² / 6² = 19 × 20,3401 / 36 = 10,735</code>. Karena H₁ ekor kiri, P-value = <code>P(χ²₁₉ &lt; 10,735) = 0,0676</code> (<b>≈ 0,07 atau 7%</b>). Pada α = 0,05, 0,0676 &gt; 0,05 → gagal menolak H₀.</p></details>
+
+<details><summary>Soal 5 · Uji 1 variansi umur baterai (Bab 10 Example 10.12)</summary>
+<p>Klaim σ = 0,9 th. Sampel n = 10 menghasilkan s = 1,2 th. Uji H₁: σ &gt; 0,9 pada α = 0,05.</p>
+<p><b>Pembahasan:</b> <code>df = 9</code>, daerah kritis <code>χ² &gt; χ²₀,₀₅(9) = 16,919</code>. Hitung: <code>χ² = 9 × 1,2² / 0,9² = 9 × 1,44 / 0,81 = 16,00</code> (P-value = 0,0669). Karena 16,00 &lt; 16,919 → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 6 · Uji rasio 2 variansi pekerja pria vs wanita (UAS 2021/2022)</summary>
+<p>Pria: n₁ = 10, s₁ = 6,1. Wanita: n₂ = 15, s₂ = 5,3. Uji rasio dua variansi dua arah (H₁: σ₁² ≠ σ₂²). Tentukan kisaran P-value.</p>
+<p><b>Pembahasan:</b> <code>df₁ = 9</code>, <code>df₂ = 14</code>. <code>f = 6,1² / 5,3² = 37,21 / 28,09 = 1,325</code>. Nilai kritis atas untuk α = 0,05 dua arah adalah <code>f₀,₀₂₅(9, 14) = 3,209</code>. Karena 1,325 jauh di bawah 3,209 (P-value eksak = 0,615), maka P-value <b>lebih besar dari 0,05</b> → gagal menolak H₀.</p></details>
+
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji Chi-Kuadrat · Probstat UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="chi2">
+<article>
+<div class="eyebrow">Bab 10 Bagian 3 · IF2120 / IF2220</div>
+<h1>Uji Chi-Kuadrat: GOF, Independensi, Homogenitas &amp; Multi-Proporsi</h1>
+<p class="lead">Satu rumus statistik χ² = Σ(O − E)²/E untuk empat jenis uji data kategorik/frekuensi: kecocokan distribusi, kebebasan dua peubah, homogenitas, dan kesamaan k proporsi.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#inti">Rumus tunggal &amp; syarat validitas</a></li>
+<li><a href="#gof">Goodness-of-Fit (Uji Kecocokan)</a></li>
+<li><a href="#indep">Uji Independensi (Tabel Kontingensi)</a></li>
+<li><a href="#homog">Uji Homogenitas &amp; Beberapa Proporsi</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Keempat uji di bab ini membandingkan <b>frekuensi observasi O</b> dengan <b>frekuensi ekspektasi E</b> memakai rumus yang sama: <code>χ² = Σ (Oᵢ − Eᵢ)² / Eᵢ</code>, dan daerah kritisnya <b>SELALU ekor kanan</b> (<code>χ² &gt; χ²_α</code>). Yang membedakan hanyalah cara menghitung E dan derajat kebebasan: untuk <b>GOF</b> <code>df = k − 1 − m</code> (m = jumlah parameter yang diestimasi dari data); untuk <b>Tabel Kontingensi r×c</b> <code>Eᵢⱼ = (Total baris × Total kolom)/N</code> dan <code>df = (r − 1)(c − 1)</code>.</div>
+
+<h2 id="inti">1. Rumus tunggal, daerah kritis &amp; aturan Eᵢ ≥ 5</h2>
+<div class="formula">χ² = Σ [ (Oᵢ − Eᵢ)² / Eᵢ ]
+Daerah kritis (SELALU 1 ekor kanan): Tolak H₀ jika χ² &gt; χ²_α(df)</div>
+<ul>
+<li><b>Mengapa selalu ekor kanan?</b> Jika observasi persis cocok dengan ekspektasi (Oᵢ = Eᵢ), maka χ² = 0. Penyimpangan ke arah mana pun dikuadratkan sehingga χ² membesar ke kanan.</li>
+<li><b>Aturan praktis (rule of thumb)</b>: setiap sel harus memiliki <b>frekuensi ekspektasi Eᵢ ≥ 5</b> (bukan Oᵢ!). Jika ada sel dengan Eᵢ &lt; 5, gabungkan dengan sel yang berdekatan terlebih dahulu, baru hitung jumlah sel k dan derajat kebebasannya.</li>
+</ul>
+
+<h2 id="gof">2. Goodness-of-Fit Test (Uji Kecocokan Distribusi)</h2>
+<p>Menguji apakah sampel data mengikuti suatu distribusi teoretis tertentu (Uniform, Binomial, Poisson, Normal, Eksponensial, dsb.).</p>
+<ul>
+<li><b>H₀</b>: data mengikuti distribusi teoretis (<code>Oᵢ = Eᵢ</code>).</li>
+<li><b>H₁</b>: data tidak mengikuti distribusi tersebut.</li>
+<li><b>Ekspektasi</b>: <code>Eᵢ = N · pᵢ</code> (untuk Uniform atas k kategori: <code>Eᵢ = N / k</code>).</li>
+<li><b>Derajat kebebasan</b>: <code>df = k − 1</code> (atau <code>k − 1 − m</code> bila ada m parameter distribusi yang ditaksir dari sampel).</li>
+</ul>
+<p><b>Contoh (Slide Bab 10 Tabel 10.4):</b> Dadu dilempar N = 120 kali; observasi muka 1–6 adalah 20, 22, 17, 18, 19, 24. Ekspektasi dadu seimbang Eᵢ = 120/6 = 20. <code>χ² = (0 + 4 + 9 + 4 + 1 + 16)/20 = 1,70</code> dengan <code>df = 6 − 1 = 5</code>. Karena <code>1,70 &lt; χ²₀,₀₅(5) = 11,070</code> (P-value = 0,889) → gagal menolak H₀ (dadu seimbang).</p>
+
+<h2 id="indep">3. Uji Independensi (Tabel Kontingensi r × c)</h2>
+<p>Menguji apakah <b>dua peubah kategorik</b> dari <b>satu sampel tunggal</b> saling bebas (independen) atau ada keterkaitan.</p>
+<div class="formula">Eᵢⱼ = (Total baris i × Total kolom j) / Total keseluruhan N
+df = (r − 1)(c − 1)</div>
+<p><b>Contoh (Slide Bab 10 Tabel 10.6):</b> 1.000 pemilih Illinois diklasifikasikan menurut pendapat Tax Reform (For/Against) × Income (Low/Medium/High). Tabel 2×3 memiliki <code>df = (2−1)(3−1) = 2</code>. Hasil <code>χ² = 7,878 &gt; χ²₀,₀₅(2) = 5,991</code> (P = 0,0195) → Tolak H₀ (pendapat tidak independen dari tingkat pendapatan).</p>
+
+<h2 id="homog">4. Uji Homogenitas &amp; Uji Beberapa Proporsi</h2>
+<table><tr><th>Jenis uji</th><th>Desain sampling</th><th>H₀</th><th>Tabel &amp; df</th></tr>
+<tr><td><b>Goodness-of-Fit</b></td><td>1 sampel, 1 variabel (k kelas)</td><td>Data ikut distribusi tertentu</td><td>1×k · <code>df = k − 1</code></td></tr>
+<tr><td><b>Independensi</b></td><td>1 sampel besar, 2 klasifikasi acak</td><td>Klasifikasi 1 &amp; 2 saling bebas</td><td>r×c · <code>df = (r−1)(c−1)</code></td></tr>
+<tr><td><b>Homogenitas</b></td><td>c sampel terpisah (ukuran kolom ditetapkan di awal)</td><td>Distribusi kategori sama di semua populasi</td><td>r×c · <code>df = (r−1)(c−1)</code></td></tr>
+<tr><td><b>Several Proportions</b></td><td>k populasi, tiap unit biner (sukses/gagal)</td><td><code>p₁ = p₂ = … = pₖ</code></td><td>2×k · <code>df = k − 1</code></td></tr></table>
+<p>Perhatikan bahwa <b>Uji Beberapa Proporsi</b> adalah kasus khusus Uji Homogenitas berukuran <code>2 × k</code>! Jangan lupa memasukkan <b>baris kedua (yang gagal / tidak kompeten)</b> ke dalam tabel kontingensi sebelum menghitung χ².</p>
+
+<div class="tool" data-tool="chi2"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>
+<ul><li><b>Lupa baris komplemen pada Uji Multi-Proporsi!</b> Di UAS 2020/2021 (ITB 52/200, UI 31/150, UGM 37/150), Anda <b>wajib</b> membuat tabel 2×3: baris “Kompeten AI” (52, 31, 37) DAN baris “Tidak Kompeten” (148, 119, 113). Jika hanya menghitung baris pertama, χ² meleset!</li>
+<li><b>Jangan membagi α dengan 2</b>: uji χ² kontingensi/GOF selalu satu arah ekor kanan (mis. α = 0,025 pada df = 2 → <code>χ²₀,₀₂₅(2) = 7,378</code>).</li>
+<li><b>Identifikasi jenis uji</b>: ditanya “apakah 40 data berdistribusi eksponensial?” → <b>Goodness-of-Fit</b> (UAS 2021/2022).</li></ul></div>
+
+<h2 id="soal">5. Latihan + pembahasan (Bundel Soal UAS)</h2>
+
+<details><summary>Soal 1 · Kompetensi AI ITB, UI, UGM — Multi-Proporsi (UAS 2020/2021)</summary>
+<p>Ditemukan 52 dari 200 mahasiswa IF ITB, 31 dari 150 Ilkom UI, dan 37 dari 150 Ilkom UGM kompeten di bidang AI. Uji H₀: p₁ = p₂ = p₃ pada α = 0,05.</p>
+<p><b>Pembahasan:</b> Susun tabel 2×3 (N = 500): Kompeten [52, 31, 37] (total 120) dan Tidak [148, 119, 113] (total 380). Ekspektasi: ITB (48; 152), UI (36; 114), UGM (36; 114).<br>
+<code>χ² = 4²/48 + (−5)²/36 + 1²/36 + (−4)²/152 + 5²/114 + (−1)²/114 = 0,3333 + 0,6944 + 0,0278 + 0,1053 + 0,2193 + 0,0088 = 1,3889 ≈ 1,39</code>.<br>
+Dengan <code>df = (2−1)(3−1) = 2</code>, <code>χ²₀,₀₅(2) = 5,991</code>. Karena 1,39 &lt; 5,991 (P = 0,499) → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 2 · Distribusi nilai Probstat A–E — Goodness-of-Fit (UAS 2020/2021)</summary>
+<p>Nilai Probstat: A = 14, B = 18, C = 32, D = 20, E = 16. Uji apakah distribusinya Uniform pada α = 0,05.</p>
+<p><b>Pembahasan:</b> Total N = 100, k = 5 → <code>Eᵢ = 20</code> untuk setiap nilai, <code>df = 5 − 1 = 4</code>. <code>χ²₀,₀₅(4) = 9,488</code>. Hitung: <code>χ² = (14−20)²/20 + (18−20)²/20 + (32−20)²/20 + (20−20)²/20 + (16−20)²/20 = (36+4+144+0+16)/20 = 10,0</code>. Karena <code>10,0 &gt; 9,488</code> (P = 0,0404) → <b>Tolak H₀, distribusi bukan Uniform</b>.</p></details>
+
+<details><summary>Soal 3 · Survei sekolah luring SMA vs Mahasiswa — Independensi (UAS 2020/2021)</summary>
+<p>Survei 273 siswa SMA dan 193 mahasiswa dengan 3 pilihan pendapat (Menerima, Menolak, Tidak tahu), α = 2,5%, didapat χ² = 22,152. Tentukan df, daerah kritis, dan keputusan.</p>
+<p><b>Pembahasan:</b> Tabel 2×3 → <code>df = (2−1)(3−1) = 2</code>. Daerah kritis α = 0,025: <code>χ² &gt; χ²₀,₀₂₅(2) = 7,378</code>. Karena <code>22,152 &gt; 7,378</code> → <b>Tolak H₀</b>, artinya pendapat dan kelompok pelajar <b>tidak saling bebas</b>.</p></details>
+
+<details><summary>Soal 4 · Proporsi cacat 3 shift kerja — Several Proportions (Bab 10 Ex 10.15)</summary>
+<p>Cacat: Day 45/950, Evening 55/945, Night 70/940 (non-cacat: 905, 890, 870). Uji H₀: p₁ = p₂ = p₃ pada α = 0,025.</p>
+<p><b>Pembahasan:</b> Total cacat = 170, non-cacat = 2.665, N = 2.835. Ekspektasi cacat: 56,97; 56,67; 56,37. Diperoleh <code>χ² = 6,234</code> (slide membulatkan E → 6,29) dengan <code>df = 2</code>. Nilai kritis <code>χ²₀,₀₂₅(2) = 7,378</code>, P-value = 0,0443 &gt; 0,025 → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 5 · Homogenitas pendapat 3 afiliasi politik (Bab 10 Tabel 10.8)</summary>
+<p>Dipilih di awal 200 Democrat, 150 Republican, 150 Independent; respons For [82, 70, 62], Against [93, 62, 67], Undecided [25, 18, 21]. Uji homogenitas pada α = 0,05.</p>
+<p><b>Pembahasan:</b> Tabel 3×3 → <code>df = (3−1)(3−1) = 4</code>, <code>χ²₀,₀₅(4) = 9,488</code>. Total baris: 214, 222, 64 (N = 500). Statistik <code>χ² = 1,527</code> (P-value = 0,822) &lt; 9,488 → <b>Gagal menolak H₀</b> (proporsi pendapat homogen di ketiga kelompok).</p></details>
+
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

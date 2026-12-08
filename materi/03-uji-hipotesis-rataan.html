@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji Hipotesis &amp; Rataan · Probstat UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="hiprata">
+<article>
+<div class="eyebrow">Bab 10 Bagian 1 · IF2120 / IF2220</div>
+<h1>Uji Hipotesis: Konsep, Error Tipe I/II &amp; Uji Rataan</h1>
+<p class="lead">Kerangka 8 langkah pengujian hipotesis, hubungan α, β, Power (1−β), interpretasi P-value, serta uji hipotesis 1 dan 2 rataan (Z dan t).</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#konsep">Hipotesis nol (H₀), alternatif (H₁) &amp; arah uji</a></li>
+<li><a href="#error">Kesalahan Tipe I (α), Tipe II (β) &amp; Power</a></li>
+<li><a href="#pvalue">Daerah kritis vs P-value</a></li>
+<li><a href="#rataan">Rumus uji 1 &amp; 2 rataan</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Uji hipotesis menguji klaim awal <b>H₀</b> (selalu memuat tanda sama dengan <code>=</code>) melawan tandingan <b>H₁</b> (<code>&lt;</code>, <code>&gt;</code>, atau <code>≠</code>). Kita bisa salah dengan dua cara: <b>Error Tipe I (α)</b> = menolak H₀ padahal benar, dan <b>Error Tipe II (β)</b> = gagal menolak H₀ padahal salah. <b>Power = 1 − β</b>. Aturan keputusan cepat: <b>Tolak H₀ jika statistik jatuh di daerah kritis, ATAU jika P-value &lt; α</b>.</div>
+
+<h2 id="konsep">1. Hipotesis &amp; jenis pengujian (1 arah vs 2 arah)</h2>
+<ul>
+<li><b>H₀ (hipotesis nol)</b>: pernyataan status quo yang selalu mengandung tanda <code>=</code> (mis. μ = μ₀).</li>
+<li><b>H₁ (hipotesis alternatif)</b>: dugaan peneliti yang menentukan letak daerah kritis:
+  <ul><li><b>Ekor kanan</b> (<code>H₁: θ &gt; θ₀</code>): daerah kritis di kanan (z &gt; z_α).</li>
+  <li><b>Ekor kiri</b> (<code>H₁: θ &lt; θ₀</code>): daerah kritis di kiri (z &lt; −z_α).</li>
+  <li><b>Dua arah</b> (<code>H₁: θ ≠ θ₀</code>): daerah kritis terbagi dua sama besar α/2 di kiri dan kanan (|z| &gt; z_(α/2)).</li></ul>
+</li></ul>
+
+<h2 id="error">2. Kesalahan Tipe I (α), Tipe II (β) &amp; Power</h2>
+<table><tr><th>Keputusan \ Keadaan sebenarnya</th><th>H₀ Benar</th><th>H₀ Salah (H₁ Benar)</th></tr>
+<tr><td><b>Gagal menolak H₀</b></td><td>Benar (1 − α)</td><td><b>Error Tipe II (β)</b></td></tr>
+<tr><td><b>Tolak H₀</b></td><td><b>Error Tipe I (α)</b></td><td>Benar — <b>Power (1 − β)</b></td></tr></table>
+<p><b>Empat sifat penting α dan β (Slide Bab 10):</b></p>
+<ol>
+<li>Untuk ukuran sampel n tetap, α dan β bergerak <b>berlawanan arah</b> (memperkecil α akan memperbesar β).</li>
+<li>α dapat diatur langsung dengan memilih nilai kritis.</li>
+<li><b>Menambah ukuran sampel n</b> memperkecil α <b>dan</b> β secara bersamaan (meningkatkan Power).</li>
+<li>Semakin jauh nilai benar alternatif μ₁ dari μ₀, semakin kecil β (semakin mudah mendeteksi perbedaannya).</li>
+</ol>
+<div class="tool" data-tool="err12"></div>
+
+<h2 id="pvalue">3. Daerah kritis vs P-value</h2>
+<p><b>P-value</b> (observed significance level) adalah peluang memperoleh statistik uji sama ekstrem atau lebih ekstrem daripada hasil sampel, <i>dengan asumsi H₀ benar</i>. (Catatan: di sebagian slide istilah “Nilai-P” kadang juga dipakai untuk Power 1−β — perhatikan konteks kalimat soal apakah diketahui H₁ benar atau H₀ benar!)</p>
+<ul>
+<li>Ekor kanan: <code>P-value = P(Z &gt; z_hitung)</code></li>
+<li>Ekor kiri: <code>P-value = P(Z &lt; z_hitung)</code></li>
+<li>Dua arah: <code>P-value = 2 · P(Z &gt; |z_hitung|)</code> (jangan lupa dikali 2!)</li>
+<li><b>Keputusan</b>: jika <code>P-value &lt; α</code> → <b>Tolak H₀</b>; jika <code>P-value ≥ α</code> → <b>Gagal tolak H₀</b>.</li>
+</ul>
+
+<h2 id="rataan">4. Statistik uji 1 rataan dan 2 rataan</h2>
+<table><tr><th>Kasus</th><th>Kondisi</th><th>Statistik uji</th><th>Distribusi</th></tr>
+<tr><td><b>1 Rataan</b></td><td>σ diketahui (atau n besar)</td><td><code>z = (x̄ − μ₀) / (σ/√n)</code></td><td>Normal baku Z</td></tr>
+<tr><td><b>1 Rataan</b></td><td>σ tak diketahui, populasi normal</td><td><code>t = (x̄ − μ₀) / (s/√n)</code></td><td>t(df = n − 1)</td></tr>
+<tr><td><b>2 Rataan</b></td><td>σ₁, σ₂ diketahui</td><td><code>z = [(x̄₁ − x̄₂) − d₀] / √(σ₁²/n₁ + σ₂²/n₂)</code></td><td>Normal baku Z</td></tr>
+<tr><td><b>2 Rataan</b></td><td>σ₁ = σ₂ tak diketahui</td><td><code>t = [(x̄₁ − x̄₂) − d₀] / (s_p √(1/n₁ + 1/n₂))</code></td><td>t(df = n₁ + n₂ − 2)</td></tr>
+<tr><td><b>2 Rataan</b></td><td>σ₁ ≠ σ₂ tak diketahui</td><td><code>t' = [(x̄₁ − x̄₂) − d₀] / √(s₁²/n₁ + s₂²/n₂)</code></td><td>t(v Welch)</td></tr></table>
+<div class="tool" data-tool="hyptest"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>
+<ul><li><b>Hitung α &amp; β dari selang penerimaan</b> (UAS 2006/2007 Printer n=9 &amp; UAS 2021/2022 Restoran n=25): α = peluang X̄ di <i>luar</i> selang saat μ = μ₀; β = peluang X̄ di <i>dalam</i> selang saat μ = μ₁.</li>
+<li><b>P-value dua arah lupa dikali 2</b>: saat H₁ memakai <code>≠</code> (seperti UAS 2009/2010 Harddisk α = 12%), P-value = <code>2 × P(Z &lt; −|z|)</code>.</li>
+<li><b>Uji 2 rataan dengan d₀ ≠ 0</b>: di UAS 2020/2021 Kurikulum, soal menanyakan “tidak lebih besar 0,15 tahun”, artinya <code>d₀ = 0,15</code>, bukan 0!</li></ul></div>
+
+<h2 id="soal">5. Latihan + pembahasan (Bundel Soal UAS)</h2>
+
+<details><summary>Soal 1 · Error Tipe I &amp; II Printer n=9 (UAS 2006/2007) &amp; Restoran n=25 (UAS 2021/2022)</summary>
+<p>Kecepatan printer normal μ₀ = 200, σ = 15. Puas bila 191 &lt; X̄ &lt; 209. Hitung α (μ = 200) dan β (μ = 215) untuk n = 9 dan n = 25.</p>
+<p><b>Pembahasan (n = 9):</b> <code>SE = 15/√9 = 5</code>. Di bawah μ = 200: <code>z = ±(9/5) = ±1,8</code> → <code>α = 2·P(Z &lt; −1,8) = 2(0,0359) = 0,0718</code> (eksak 0,0719). Di bawah μ = 215: <code>z₁ = (191−215)/5 = −4,8</code>, <code>z₂ = (209−215)/5 = −1,2</code> → <code>β = P(Z &lt; −1,2) − 0 = 0,1151</code>.<br>
+<b>Pembahasan (n = 25, UAS 2021/2022):</b> <code>SE = 15/√25 = 3</code>. <code>z₀ = ±3</code> → <code>α = 2·P(Z &lt; −3) = 0,0027</code> (tabel 0,0026). <code>z₁ = (209−215)/3 = −2</code> → <code>β = P(Z &lt; −2) = 0,0228</code>.</p></details>
+
+<details><summary>Soal 2 · Peluang Error Tipe I benang kail (UAS 2020/2021)</summary>
+<p>H₀: μ = 15 kg vs H₁: μ &lt; 15 kg, σ = 0,5 kg, n = 50. Daerah kritis X̄ &lt; 14,9. Hitung α.</p>
+<p><b>Pembahasan:</b> <code>SE = 0,5/√50 = 0,07071</code>. <code>z = (14,9 − 15)/0,07071 = −1,414</code> → <code>α = P(Z &lt; −1,414) = 0,0786</code> (<b>≈ 7,9%</b>).</p></details>
+
+<details><summary>Soal 3 · Uji t satu arah waktu pengerjaan soal UAS (UAS 2014/2015)</summary>
+<p>Diduga μ = 35 menit. Dari n = 20 mahasiswa didapat x̄ = 33,1 menit dan s = 4,3 menit. Apakah lebih cepat dari 35 menit pada α = 0,05?</p>
+<p><b>Pembahasan:</b> H₀: μ = 35, H₁: μ &lt; 35 (ekor kiri). Karena σ tak diketahui dan n = 20 → pakai distribusi <b>t(df = 19)</b>. Daerah kritis: <code>t &lt; −t₀,₀₅(19) = −1,729</code>. Hitung: <code>t = (33,1 − 35)/(4,3/√20) = −1,976</code>. P-value = <code>P(T₁₉ &lt; −1,976) = 0,0314 &lt; 0,05</code> → <b>Tolak H₀</b> (mahasiswa terbukti menyelesaikan lebih cepat dari 35 menit).</p></details>
+
+<details><summary>Soal 4 · Uji Z dua arah umur harddisk α = 12% (UAS 2009/2010)</summary>
+<p>Umur harddisk normal, σ = 40 hari. Uji H₀: μ = 800 vs H₁: μ ≠ 800 dengan n = 30, x̄ = 788, α = 0,12.</p>
+<p><b>Pembahasan:</b> <code>SE = 40/√30 = 7,303</code>. <code>z = (788 − 800)/7,303 = −1,643</code>. Daerah kritis α/2 = 0,06 → <code>|z| &gt; 1,555</code>. P-value dua arah = <code>2·P(Z &lt; −1,643) = 0,1003 &lt; 0,12</code> → <b>Tolak H₀</b>.</p></details>
+
+<details><summary>Soal 5 · Uji t dua arah 10 kaleng pelumas (UAS 2008/2009)</summary>
+<p>Volume 10 kaleng: 10,2; 9,7; 10,1; 10,3; 10,1; 9,8; 9,9; 10,4; 10,3; 9,8 liter. Uji H₀: μ = 10 vs H₁: μ ≠ 10 pada α = 0,01.</p>
+<p><b>Pembahasan:</b> Dari data: <code>x̄ = 10,06</code>, <code>s = 0,2459</code>, <code>df = 9</code>. Daerah kritis: <code>|t| &gt; t₀,₀₀₅(9) = 3,250</code>. Hitung: <code>t = (10,06 − 10)/(0,2459/√10) = 0,772</code> (P-value = 0,460). Karena 0,772 &lt; 3,250 → <b>Gagal menolak H₀</b>.</p></details>
+
+<details><summary>Soal 6 · Uji Z dua rataan kurikulum lama vs baru (UAS 2020/2021)</summary>
+<p>Lama: n₁ = 60, x̄₁ = 4,5, σ₁ = 0,3. Baru: n₂ = 90, x̄₂ = 4,3, σ₂ = 0,4. Uji H₀: μ₁ − μ₂ = 0,15 vs H₁: μ₁ − μ₂ &gt; 0,15 pada α = 0,05.</p>
+<p><b>Pembahasan:</b> σ₁, σ₂ diketahui → uji <b>Z</b> (bukan t!). Daerah kritis: <code>Z &gt; 1,645</code>. <code>SE = √(0,09/60 + 0,16/90) = 0,05725</code>. <code>z = [(4,5 − 4,3) − 0,15] / 0,05725 = 0,8733</code> (P-value = 0,1912). Karena 0,8733 &lt; 1,645 → <b>Gagal menolak H₀</b>.</p></details>
+
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

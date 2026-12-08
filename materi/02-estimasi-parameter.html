@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estimasi Parameter · Probstat UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="estimasi">
+<article>
+<div class="eyebrow">Bab 9 · IF2120 / IF2220</div>
+<h1>Estimasi Parameter &amp; Selang Kepercayaan</h1>
+<p class="lead">Menaksir parameter populasi (μ, μ₁−μ₂, p, p₁−p₂, σ², σ₁²/σ₂²) dengan selang kepercayaan, prediction interval, tolerance limit, dan menentukan ukuran sampel minimal.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#titik">Penaksir titik, tak bias &amp; efisien</a></li>
+<li><a href="#rataan">CI Rataan, PI &amp; Tolerance Limit</a></li>
+<li><a href="#selisih">CI Selisih 2 rataan &amp; ukuran sampel</a></li>
+<li><a href="#proporsi">CI Proporsi (1 &amp; 2 populasi)</a></li>
+<li><a href="#variansi">CI Variansi σ² &amp; Rasio σ₁²/σ₂²</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Taksiran titik (mis. x̄) hampir pasti meleset dari parameter sejati (μ). Karena itu kita membangun <b>selang kepercayaan (CI)</b> (1−α)100%: bila sampling diulang berkali-kali, (1−α)100% dari selang yang terbentuk akan memuat parameter sejati. Ingat pembeda krusial: <b>CI</b> menaksir rata-rata μ (semakin besar n, makin sempit menuju 0), <b>Prediction Interval (PI)</b> menaksir <i>satu observasi masa depan</i> x₀ (ada faktor √(1+1/n)), sedangkan <b>Tolerance Limit</b> <code>x̄ ± k·s</code> mencakup proporsi (1−γ) populasi.</div>
+
+<h2 id="titik">1. Penaksir titik: tak bias dan paling efisien</h2>
+<ul>
+<li><b>Tak bias (unbiased)</b>: statistik Θ̂ disebut tak bias bagi θ jika <code>E(Θ̂) = θ</code>. Contoh: X̄ tak bias bagi μ, dan S² (pembagi n−1) tak bias bagi σ².</li>
+<li><b>Paling efisien</b>: di antara seluruh penaksir tak bias bagi θ, yang memiliki <b>variansi terkecil</b> adalah penaksir paling efisien.</li>
+<li><b>Idealnya</b> kita menginginkan selang kepercayaan yang <b>sempit</b> (presisi tinggi) sekaligus <b>tingkat kepercayaan tinggi</b> — cara mencapainya adalah memperbesar ukuran sampel n.</li>
+</ul>
+
+<h2 id="rataan">2. CI Rataan, Prediction Interval &amp; Tolerance Limit</h2>
+<table><tr><th>Jenis selang</th><th>σ diketahui (Z)</th><th>σ tak diketahui (t, df = n − 1)</th></tr>
+<tr><td><b>Confidence Interval μ</b> (2 arah)</td><td><code>x̄ ± z_(α/2) · σ/√n</code></td><td><code>x̄ ± t_(α/2) · s/√n</code></td></tr>
+<tr><td><b>One-sided bound μ</b></td><td><code>x̄ − z_α·σ/√n</code> atau <code>x̄ + z_α·σ/√n</code></td><td><code>x̄ − t_α·s/√n</code> atau <code>x̄ + t_α·s/√n</code></td></tr>
+<tr><td><b>Prediction Interval x₀</b> (1 data baru)</td><td><code>x̄ ± z_(α/2) · σ · √(1 + 1/n)</code></td><td><code>x̄ ± t_(α/2) · s · √(1 + 1/n)</code></td></tr>
+<tr><td><b>Tolerance Limit</b> (muat 1−γ populasi)</td><td>—</td><td><code>x̄ ± k · s</code> (k dari Tabel A.7)</td></tr></table>
+<p><b>Perbandingan (Slide Bab 9):</b> Untuk 9 potongan logam (x̄ = 1,0056; s = 0,0246), selang 99% selalu terurut dari paling sempit ke paling lebar: <b>CI rataan &lt; Prediction Interval &lt; Tolerance Limit</b>, karena menaksir satu objek atau 95% populasi jauh lebih tidak pasti daripada menaksir rata-ratanya.</p>
+
+<h2 id="selisih">3. CI Selisih 2 rataan &amp; ukuran sampel minimal</h2>
+<div class="formula">CI Selisih 2 Rataan (μ₁ − μ₂):
+1) σ₁, σ₂ diketahui : (x̄₁ − x̄₂) ± z_(α/2) · √(σ₁²/n₁ + σ₂²/n₂)
+2) σ₁ = σ₂ tak dik. : (x̄₁ − x̄₂) ± t_(α/2, df=n₁+n₂−2) · s_p · √(1/n₁ + 1/n₂)
+   dengan s_p² = [ (n₁−1)s₁² + (n₂−1)s₂² ] / (n₁ + n₂ − 2)
+3) σ₁ ≠ σ₂ tak dik. : (x̄₁ − x̄₂) ± t_(α/2, v) · √(s₁²/n₁ + s₂²/n₂)  (Welch)
+
+Ukuran sampel minimal rataan (galat ≤ e):
+   n = ⌈ ( z_(α/2) · σ / e )² ⌉    (SELALU bulatkan ke atas!)</div>
+
+<h2 id="proporsi">4. CI Proporsi (1 &amp; 2 populasi) &amp; ukuran sampel</h2>
+<div class="formula">1 Populasi (p̂ = x/n) : p̂ ± z_(α/2) · √( p̂(1 − p̂) / n )
+2 Populasi (p₁ − p₂) : (p̂₁ − p̂₂) ± z_(α/2) · √( p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂ )
+
+Ukuran sampel minimal proporsi (galat ≤ e):
+   • Jika ada taksiran p̂ : n = ⌈ z_(α/2)² · p̂(1 − p̂) / e² ⌉
+   • Tanpa taksiran awal  : pakai p̂ = 0,5 → n = ⌈ z_(α/2)² / (4e²) ⌉</div>
+
+<h2 id="variansi">5. CI Variansi σ² dan Rasio Dua Variansi σ₁²/σ₂²</h2>
+<div class="formula">1 Variansi σ² (populasi normal, df = n − 1):
+   (n − 1)s² / χ²_(α/2)  &lt;  σ²  &lt;  (n − 1)s² / χ²_(1 − α/2)
+   (Catatan: pembagi kiri χ² lebih BESAR, pembagi kanan χ² lebih KECIL!)
+
+Rasio 2 Variansi σ₁²/σ₂² (v₁ = n₁ − 1, v₂ = n₂ − 1):
+   (s₁² / s₂²) / f_(α/2)(v₁, v₂)  &lt;  σ₁²/σ₂²  &lt;  (s₁² / s₂²) · f_(α/2)(v₂, v₁)</div>
+<p>Untuk memperoleh selang kepercayaan <b>simpangan baku σ</b> atau <b>rasio σ₁/σ₂</b>, cukup ambil <b>akar kuadrat</b> dari batas bawah dan batas atas selang variansi! Jika angka <b>1</b> masuk di dalam CI σ₁²/σ₂², maka asumsi variansi sama (σ₁² = σ₂²) masih wajar diterima.</p>
+
+<div class="tool" data-tool="ci"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>
+<ul><li><b>Cek apakah nilai pembanding ada di dalam CI</b>: jika 0 masuk di CI(μ₁−μ₂) atau CI(p₁−p₂), belum ada perbedaan signifikan; jika 1 masuk di CI(σ₁²/σ₂²), kedua variansi dapat dianggap sama!</li>
+<li><b>Hati-hati ditanya σ₁/σ₂ vs σ₁²/σ₂²</b>: di UAS 2021/2022 Sungai Cikapundung, pilihan A &amp; B sengaja berisi CI untuk <i>rasio variansi</i> (2,85–47,41), padahal soal menanyakan <i>rasio simpangan baku</i> σ₁/σ₂ (1,69–6,88)!</li>
+<li><b>Pembulatan n selalu ke atas</b>: 34,57 → 35 (bukan 34).</li></ul></div>
+
+<h2 id="soal">6. Latihan + pembahasan (Bundel Soal UAS)</h2>
+
+<details><summary>Soal 1 · CI 95% kecepatan coding 12 mahasiswa IF ITB (UAS 2020/2021)</summary>
+<p>Sampel n = 12 mahasiswa menghasilkan x̄ = 79,3 baris/jam dan s = 7,8 baris/jam (distribusi normal, σ tak diketahui). Tentukan CI 95% bagi μ.</p>
+<p><b>Pembahasan:</b> Pakai t dengan <code>df = 11</code> → <code>t₀,₀₂₅(11) = 2,201</code>. <code>SE = 7,8 / √12 = 2,2517</code>. <code>ME = 2,201 × 2,2517 = 4,956</code>. CI 95% = <code>79,3 ± 4,956</code> = <b>[74,34 ; 84,26]</b>.</p></details>
+
+<details><summary>Soal 2 · CI 95% volume 7 botol air dari data mentah (UAS 2021/2022)</summary>
+<p>Data 7 botol: 8,8; 9,2; 8,8; 9,4; 8,4; 9,2; 9,2. Hitung CI 95% bagi μ.</p>
+<p><b>Pembahasan:</b> <code>Σx = 63 → x̄ = 9,0</code>. <code>Σ(xᵢ − 9)² = 0,04+0,04+0,04+0,16+0,36+0,04+0,04 = 0,72</code> → <code>s² = 0,72/6 = 0,12</code> → <code>s = 0,3464</code>. Dengan <code>df = 6</code>, <code>t₀,₀₂₅(6) = 2,4469</code>. <code>ME = 2,4469 × 0,3464 / √7 = 0,3204</code> → CI 95% = <b>[8,68 ; 9,32]</b>.</p></details>
+
+<details><summary>Soal 3 · Prediction Interval 95% nilai 40 pelamar (UAS 2021/2022)</summary>
+<p>Dari n = 40 pelamar didapat x̄ = 80 dengan simpangan baku populasi diketahui σ = 5. Hitung PI 95% bagi nilai pelamar berikutnya.</p>
+<p><b>Pembahasan:</b> σ diketahui → pakai <code>z₀,₀₂₅ = 1,96</code> dan faktor <code>√(1 + 1/40) = 1,01242</code>. <code>ME = 1,96 × 5 × 1,01242 = 9,922</code> → PI 95% = <b>[70,08 ; 89,92]</b>.</p></details>
+
+<details><summary>Soal 4 · CI 95% proporsi e-Government 2.0 (UAS 2020/2021)</summary>
+<p>Versi 1.0 sukses p = 0,80. Versi 2.0 dicoba di 40 kota dan sukses di 34 kota. Hitung CI 95% dan simpulkan apakah versi 2.0 lebih baik.</p>
+<p><b>Pembahasan:</b> <code>p̂ = 34/40 = 0,85</code>. <code>SE = √(0,85×0,15/40) = 0,05646</code>. <code>ME = 1,96 × 0,05646 = 0,1107</code> → CI 95% = <b>[0,739 ; 0,961]</b>. Karena nilai 0,80 masih berada di dalam selang, belum dapat disimpulkan versi 2.0 lebih baik dari versi 1.0.</p></details>
+
+<details><summary>Soal 5 · CI 90% selisih rataan paket Server A vs Server B (UAS 2011/2012)</summary>
+<p>Server A: n₁ = 15, x̄₁ = 3,11, s₁ = 0,771. Server B: n₂ = 12, x̄₂ = 2,07, s₂ = 0,448. Asumsi normal dan variansi seragam. Hitung CI 90% bagi μ₁ − μ₂.</p>
+<p><b>Pembahasan:</b> Variansi seragam → t-pooled, <code>df = 15 + 12 − 2 = 25</code>. <code>s_p² = (14×0,771² + 11×0,448²)/25 = 10,530/25 = 0,4212 → s_p = 0,6490</code>. <code>SE = 0,6490 × √(1/15 + 1/12) = 0,2514</code>. <code>t₀,₀₅(25) = 1,708</code> → <code>ME = 0,429</code>. CI 90% = <code>1,04 ± 0,429</code> = <b>[0,611 ; 1,469]</b>.</p></details>
+
+<details><summary>Soal 6 · CI 98% rasio simpangan baku Sungai Cikapundung (UAS 2021/2022)</summary>
+<p>Stasiun A: n₁ = 15, s₁ = 0,7. Stasiun B: n₂ = 12, s₂ = 0,2. Hitung CI 98% bagi σ₁/σ₂.</p>
+<p><b>Pembahasan:</b> <code>s₁²/s₂² = 0,49/0,04 = 12,25</code>. Dengan α = 0,02 (α/2 = 0,01): <code>f₀,₀₁(14, 11) = 4,293</code> (tabel 4,30) dan <code>f₀,₀₁(11, 14) = 3,864</code> (tabel 3,87). CI variansi = <code>[12,25/4,293 ; 12,25×3,864] = [2,85 ; 47,33]</code>. Akar kuadratnya → CI σ₁/σ₂ = <b>[1,69 ; 6,88]</b> (dengan tabel F 2 desimal: [1,69 ; 6,89]).</p></details>
+
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>
